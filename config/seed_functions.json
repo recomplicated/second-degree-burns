@@ -1,0 +1,10 @@
+[
+ {
+  "start": "0x0028C180",
+  "note": "XPP class driver init (driver at 0x0028BFE8 in the class-driver table at 0x0028BFB4); reached only through that table, and the static pass took it for the tail of data at the section start."
+ },
+ {
+  "start": "0x00101660",
+  "note": "Dispatch stub (jmp [table + arg + 0x14]) beside 0x00101630; reached only through a function pointer: [ICALL] Failed to resolve VA on first boot."
+ }
+]

@@ -1,0 +1,84 @@
+# ============================================================================
+# NOTHING DERIVED FROM THE GAME DISCS MAY BE COMMITTED.
+#
+# This repository holds only original code: build scripts, the host program,
+# hand-written overrides and patches. Everything below is either copyrighted
+# game data or generated from it, and is rebuilt locally from each user's own
+# disc. If you add a new kind of output, ignore it here first.
+# ============================================================================
+
+# --- Game data (never commit) ----------------------------------------------
+game/
+extracted/
+dumps/
+*.iso
+*.xiso
+*.xbe
+*.xbx
+*.umd
+*.ini
+!config/**/*.ini.example
+*.bik
+*.xmv
+*.xwb
+*.xsb
+*.wma
+*.wav
+*.ogg
+*.afs
+*.sfd
+*.aix
+*.adx
+*.xpr
+*.bin
+
+# --- Generated from the XBE (never commit) ---------------------------------
+src/recomp/gen/
+build/
+build-*/
+*.map
+
+# --- Runtime output (may contain game data) --------------------------------
+bin/
+saves/
+runs/
+*.log
+*.bmp
+*.png
+*.jpg
+*.mp4
+*.img
+*.dmp
+
+# --- Build artifacts --------------------------------------------------------
+*.obj
+*.o
+*.lib
+*.a
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.exp
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+.vs/
+*.vcxproj*
+*.sln
+x64/
+Debug/
+Release/
+
+# --- Local tooling ----------------------------------------------------------
+.vscode/
+.idea/
+.claude/
+CLAUDE.md
+*.swp
+*~
+Thumbs.db
+.DS_Store
+
+# Python bytecode
+__pycache__/

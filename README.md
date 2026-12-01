@@ -1,0 +1,70 @@
+# Second Degree Burns
+
+A native PC build of the original Xbox **Burnout 2: Point of Impact** (USA,
+Title ID 41430019), produced by statically recompiling the game's
+`default.xbe` with [xboxrecomp](https://github.com/sp00nznet/xboxrecomp)
+(with fixes, on [a fork](https://github.com/rtaranu/xboxrecomp)), drawing
+with the toolkit's Vulkan renderer.
+
+Status: bring-up. It builds; how far it boots is in the git log.
+
+It shares its toolkit fork and tools with
+[Third Degree Burns](https://github.com/rtaranu/third-degree-burns)
+(Burnout 3), whose layout it follows.
+
+An unofficial fan project, not affiliated with or endorsed by Electronic Arts
+or Criterion Games. Burnout is a trademark of Electronic Arts Inc.
+
+## No game data in this repository
+
+This repository contains **only original code**. It contains no game
+executables, assets, or recompiled code derived from them. Everyone builds from
+their **own** disc. `.gitignore` excludes disc images, unpacked discs,
+generated C, build output, saves and screenshots. Never force-add any of them.
+
+## Building (Windows)
+
+Requirements: Visual Studio 2022 (C++ workload, CMake), Python 3 with
+`capstone`, Git for Windows (bash), and these next to this folder:
+
+```
+workspace/
+  second-degree-burns/          this repo and its submodule
+  xboxrecomp/                   the toolkit: branch integration of the fork
+  deps/vulkan/include/          Vulkan-Headers (headers only)
+  deps/imgui/                   Dear ImGui v1.93.0, for the renderer's menu (F1) and panel (F10)
+  extracted/bo2/                your own unpacked disc (default.xbe and data)
+```
+
+```
+git clone https://github.com/rtaranu/second-degree-burns
+git -C second-degree-burns submodule update --init
+git clone -b integration https://github.com/rtaranu/xboxrecomp xboxrecomp
+git clone https://github.com/KhronosGroup/Vulkan-Headers deps/vulkan
+git clone -b v1.93.0 https://github.com/ocornut/imgui deps/imgui
+```
+
+- One submodule, `common/static-cling`:
+  [Static Cling](https://github.com/rtaranu/static-cling), the regen script,
+  the CMake setup, the playbook and the debugging tools.
+- `TOOLKIT_COMMIT` pins the toolkit commit; `regen.sh` refuses a different
+  one and CMake warns.
+
+Then:
+
+1. Unpack your own disc image:
+   `cd ../xboxrecomp && python -m tools.xiso unpack <your.iso> -o ../extracted/bo2`
+2. Generate the C (Git Bash): `./regen.sh --disasm`. It runs Python as
+   `py -3`; without the `py` launcher, set `PYTHON` to your `python.exe`.
+3. Configure: `cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DXR_ABI_CHECK=ON`
+4. Build: `cmake --build build --config Release --parallel 2`
+5. Run: `bin\bo2.exe` (options: `--headless`, `--game-dir DIR` instead of
+   `../extracted/bo2`, `--seconds N`)
+
+Saves go to `saves\bo2`, an emulated Xbox hard disk.
+
+The bring-up playbook is `common/static-cling/docs/playbook/README.md`.
+
+## License
+
+GPL-3.0 (`LICENSE`).

@@ -1,0 +1,3 @@
+[submodule "common/static-cling"]
+	path = common/static-cling
+	url = https://github.com/rtaranu/static-cling.git

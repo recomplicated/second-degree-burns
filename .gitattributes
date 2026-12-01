@@ -1,0 +1,4 @@
+# LF in the repository and on disk, whatever core.autocrlf says.
+* text=auto eol=lf
+# The licence text as published, byte for byte.
+LICENSE -text
