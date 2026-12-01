@@ -191,10 +191,6 @@ int main(int argc, char **argv)
     printf("=== Burnout 2: Point of Impact (Xbox) - Static Recompilation ===\n");
     printf("Game dir: %s\n", game_dir);
 
-    /* Reads on the files it opens for asynchronous I/O (sample.xsb,
-     * special.rws, traffic.tra) must answer STATUS_PENDING, as the console
-     * does: told STATUS_SUCCESS, the loader shows the dirty-disc screen. */
-    xr_default("RECOMP_ASYNC_IO", "1", 1);
     /* Two pads, for the split-screen modes. */
     xr_default("RECOMP_USB_PADS", "2", 0);
     /* D3D's far-fence wait at Present spins until the segment scan has run
