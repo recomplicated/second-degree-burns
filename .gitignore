@@ -34,12 +34,11 @@ dumps/
 
 # --- Generated from the XBE (never commit) ---------------------------------
 src/recomp/gen/
-build/
-build-*/
+build*/
 *.map
 
 # --- Runtime output (may contain game data) --------------------------------
-bin/
+bin*/
 saves/
 runs/
 *.log
