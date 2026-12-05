@@ -56,7 +56,7 @@ Then:
    `cd ../xboxrecomp && python -m tools.xiso unpack <your.iso> -o ../extracted/bo2`
 2. Generate the C (Git Bash): `./regen.sh --disasm`. It runs Python as
    `py -3`; without the `py` launcher, set `PYTHON` to your `python.exe`.
-3. Configure: `cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DXR_ABI_CHECK=ON`
+3. Configure: `cmake -S . -B build -G "Visual Studio 17 2022" -A x64`
 4. Build: `cmake --build build --config Release --parallel 2`
 5. Run: `bin\bo2.exe` (options: `--headless`, `--game-dir DIR` instead of
    `../extracted/bo2`, `--seconds N`)
