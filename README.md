@@ -65,6 +65,18 @@ Saves go to `saves\bo2`, an emulated Xbox hard disk.
 
 The bring-up playbook is `common/static-cling/docs/playbook/README.md`.
 
+### Build times
+
+Measured 2026-12-10 on 16 logical cores, `XR_OPTIMIZE_HUGE` off, toolkit
+ee580359, after a toolkit move that changed the translator: every step of
+`regen.sh` ran, and every generated file and the toolkit runtime were
+recompiled. 35,949 functions, 1,749,569 lines of C in 36 files.
+
+| Step | Time |
+|---|---|
+| `./regen.sh` | 1 min 21 s |
+| `cmake --build build --config Release --parallel` | 2 min 39 s |
+
 ## License
 
 GPL-3.0 (`LICENSE`).
