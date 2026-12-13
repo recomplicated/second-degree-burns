@@ -183,11 +183,6 @@ int main(int argc, char **argv)
 
     /* Two pads, for the split-screen modes. */
     xr_default("RECOMP_USB_PADS", "2", 0);
-    /* D3D's far-fence wait at Present spins until the segment scan has run
-     * everything queued, and the GPU then starves while the next frame is
-     * made. The DMA walk lets it go on when its fence is reached. Taken from
-     * Third Degree Burns, whose D3D_BlockOnTime is the same code. */
-    xr_default("RECOMP_PB_WALK", "dma", 0);
     /* The environment defaults every game shares (static-cling's
      * xr_defaults.c); set any of them yourself to override. The game steps
      * once per frame, so without flip pacing it runs fast-forward. The DSP
