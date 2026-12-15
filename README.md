@@ -46,8 +46,8 @@ git clone -b v1.93.0 https://github.com/ocornut/imgui deps/imgui
 git -C xboxrecomp checkout $(cat second-degree-burns/TOOLKIT_COMMIT)
 ```
 
-- One submodule, `common/static-cling`:
-  [Static Cling](https://github.com/rtaranu/static-cling), the regen script,
+- One submodule, `common`:
+  [xboxrecomp-common](https://github.com/rtaranu/xboxrecomp-common), the regen script,
   the CMake setup, the playbook and the debugging tools.
 - `TOOLKIT_COMMIT` pins the toolkit commit; `regen.sh` refuses a different
   one and CMake warns. The last command above checks it out. After
@@ -69,7 +69,7 @@ Then:
 
 Saves go to `saves\bo2`, an emulated Xbox hard disk.
 
-The bring-up playbook is `common/static-cling/docs/playbook/README.md`.
+The bring-up playbook is `common/docs/playbook/README.md`.
 
 ### Build times
 

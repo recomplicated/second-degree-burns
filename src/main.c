@@ -183,7 +183,7 @@ int main(int argc, char **argv)
 
     /* Two pads, for the split-screen modes. */
     xr_default("RECOMP_USB_PADS", "2", 0);
-    /* The environment defaults every game shares (static-cling's
+    /* The environment defaults every game shares (common/'s
      * xr_defaults.c); set any of them yourself to override. The game steps
      * once per frame, so without flip pacing it runs fast-forward. The DSP
      * doorbell (RECOMP_APU_DSP_ACK) is left to the toolkit, which finds it. */

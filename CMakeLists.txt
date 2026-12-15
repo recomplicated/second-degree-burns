@@ -11,7 +11,7 @@ project(second_degree_burns C CXX)
 
 # The pinned toolkit with its pushbuffer Vulkan renderer, and the shared
 # debugging support (XR_DEBUG_*).
-include(common/static-cling/cmake/recomp-game.cmake)
+include(common/cmake/recomp-game.cmake)
 
 # BO2_GEN_DIR lets a second build tree use another toolkit's output
 # (regen.sh GEN_DIR=...), so two toolkits can be compared side by side.

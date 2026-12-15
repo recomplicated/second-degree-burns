@@ -1,3 +1,3 @@
 # DirectSound effects images for the APU's GP effects runtime, translated by
-# regen.sh (static-cling tools/regen.sh): paths under the unpacked disc.
+# regen.sh (common/tools/regen.sh): paths under the unpacked disc.
 data/b2distfx.bin
