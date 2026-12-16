@@ -13,9 +13,11 @@
  *
  * Usage: bo2 [--headless] [--game-dir DIR] [--seconds N]
  *
- * --game-dir defaults to the unpacked disc configured at build time
- * (XR_EXTRACTED_DIR/bo2). --seconds ends the process after N seconds, for
- * unattended smoke runs.
+ * --game-dir defaults to ../game-data in a release folder, and otherwise to the
+ * unpacked disc configured at build time (XR_EXTRACTED_DIR/bo2). It is a
+ * windowed program: what it prints goes to ../logs/bo2.log beside the exe's
+ * folder, unless stderr is redirected. --seconds ends the process after N
+ * seconds, for unattended smoke runs.
  *
  * XBE details (USA retail, XDK 5344, D3D8, Criterion, RenderWare):
  *   Title ID:       0x41430019
@@ -39,6 +41,7 @@
 #include "usb/ohci.h"
 #include "xr_debug.h"
 #include "xr_defaults.h"
+#include "xr_host.h"
 
 /* RECOMP_TLS is required: the runtime defines these thread-local, and a plain
  * extern resolves to the image's TLS template rather than this thread's copy. */
@@ -70,7 +73,7 @@ static BOOL load_xbe(const char *path, void **out_data, size_t *out_size)
     void *data;
 
     if (!f) {
-        fprintf(stderr, "Cannot open XBE: %s\n", path);
+        xr_fail("Cannot open the game's default.xbe:\n%s", path);
         return FALSE;
     }
     fseek(f, 0, SEEK_END);
@@ -143,7 +146,7 @@ static DWORD WINAPI exit_timer(LPVOID arg)
     ExitProcess(0);
 }
 
-static const char *game_dir = BO2_DEFAULT_GAME_DIR;
+static const char *game_dir;
 static char xbe_path[MAX_PATH];
 static int bo2_host_main(void);
 
@@ -152,6 +155,9 @@ int main(int argc, char **argv)
     unsigned seconds = 0;
     int headless = 0, i;
 
+    xr_log_open();
+    setvbuf(stdout, NULL, _IONBF, 0);
+    setvbuf(stderr, NULL, _IONBF, 0);
     for (i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--headless"))
             headless = 1;
@@ -160,15 +166,16 @@ int main(int argc, char **argv)
         else if (!strcmp(argv[i], "--seconds") && i + 1 < argc)
             seconds = (unsigned)strtoul(argv[++i], NULL, 10);
         else {
-            fprintf(stderr, "usage: %s [--headless] [--game-dir DIR] "
-                            "[--seconds N]\n", argv[0]);
+            xr_fail("usage: %s [--headless] [--game-dir DIR] [--seconds N]",
+                    argv[0]);
             return 2;
         }
     }
+    if (!game_dir)
+        game_dir = xr_installed("BO2_SAVE_DIR") ? "..\\game-data"
+                                                : BO2_DEFAULT_GAME_DIR;
     snprintf(xbe_path, sizeof xbe_path, "%s\\default.xbe", game_dir);
 
-    setvbuf(stdout, NULL, _IONBF, 0);
-    setvbuf(stderr, NULL, _IONBF, 0);
     xr_debug_init();
     if (seconds)
         CloseHandle(CreateThread(NULL, 0, exit_timer,
@@ -223,8 +230,8 @@ static int bo2_host_main(void)
     printf("XBE loaded: %zu bytes\n", xbe_size);
 
     if (!xbox_MemoryLayoutInit(xbe_data, xbe_size)) {
-        fprintf(stderr, "Xbox memory layout init failed "
-                        "(required VA range unavailable?)\n");
+        xr_fail("Xbox memory layout init failed "
+                "(required VA range unavailable?)");
         free(xbe_data);
         return 1;
     }

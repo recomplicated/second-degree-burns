@@ -30,6 +30,7 @@ add_executable(bo2
     ${BO2_GEN_SOURCES}
 )
 xr_generated_sources(${BO2_GEN_SOURCES})
+xr_windowed(bo2)
 target_include_directories(bo2 PRIVATE ${XR_DEBUG_INCLUDE_DIR})
 
 # The toolkit's umbrella target: every runtime library it builds.
