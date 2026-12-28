@@ -42,6 +42,7 @@
 #include "xr_debug.h"
 #include "xr_defaults.h"
 #include "xr_host.h"
+#include "platform/host_log.h"
 
 /* RECOMP_TLS is required: the runtime defines these thread-local, and a plain
  * extern resolves to the image's TLS template rather than this thread's copy. */
@@ -115,8 +116,8 @@ static DWORD WINAPI fence_target(LPVOID arg)
             uint32_t word = *(volatile const uint32_t *)(mem + dev + BO2_FENCE_GET);
             if (word && xr_guest_readable(word, 4) && (word != last_word || dev != last_dev)) {
                 nv2a_pb_set_semaphore_target(word);
-                fprintf(stderr, "[FENCE] semaphore target 0x%08X (device 0x%08X)\n",
-                        word, dev);
+                xbox_HostLog("[FENCE] semaphore target 0x%08X (device 0x%08X)\n",
+                             word, dev);
                 last_dev = dev;
                 last_word = word;
             }
@@ -128,7 +129,7 @@ static DWORD WINAPI fence_target(LPVOID arg)
 static void fence_start(void)
 {
     if (!BO2_D3D_DEVICE) {
-        fprintf(stderr, "[FENCE] g_pDevice not known yet: no fence registered\n");
+        xbox_HostLog("[FENCE] g_pDevice not known yet: no fence registered\n");
         return;
     }
     CloseHandle(CreateThread(NULL, 0, fence_target, NULL, 0, NULL));
@@ -141,8 +142,8 @@ extern void nv2a_hook_init(ptrdiff_t xbox_mem_offset);
 static DWORD WINAPI exit_timer(LPVOID arg)
 {
     Sleep((DWORD)(uintptr_t)arg * 1000u);
-    fprintf(stderr, "\n[HOST] --seconds elapsed, exiting\n");
-    fflush(stderr);
+    xbox_HostLog("\n[HOST] --seconds elapsed, exiting\n");
+    xbox_HostLogFlush();
     ExitProcess(0);
 }
 
@@ -182,8 +183,8 @@ int main(int argc, char **argv)
                                  (LPVOID)(uintptr_t)seconds, 0, NULL));
 
     if (!recomp_dispatch_init())
-        fprintf(stderr, "[BOOT] flat dispatch unavailable; "
-                        "indirect calls will use the binary search\n");
+        xbox_HostLog("[BOOT] flat dispatch unavailable; "
+                     "indirect calls will use the binary search\n");
 
     printf("=== Burnout 2: Point of Impact (Xbox) - Static Recompilation ===\n");
     printf("Game dir: %s\n", game_dir);
@@ -214,8 +215,8 @@ static void skip_security_sectors(void)
     flags = (uint32_t *)(mem + cert + 0x1D8u);
     if (*flags & 1u) {
         *flags &= ~1u;
-        fprintf(stderr, "[BOOT] certificate +0x1D8 bit 0 cleared: "
-                        "no security-sector check\n");
+        xbox_HostLog("[BOOT] certificate +0x1D8 bit 0 cleared: "
+                     "no security-sector check\n");
     }
 }
 
