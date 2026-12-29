@@ -273,6 +273,7 @@ static int bo2_host_main(void)
 
     fence_start();
 
+    xr_ready();
     g_esp = XBOX_STACK_TOP;
     xr_debug_start();
 
